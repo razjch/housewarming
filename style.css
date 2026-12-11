@@ -31,9 +31,6 @@ h2{font-size:clamp(1.5rem,6.5vw,2rem); line-height:1.25; margin:0; font-weight:4
   transition:transform .15s, background .2s;
 }
 .btn:active{transform:scale(.98)}
-.btn{gap:.55rem}
-.ico{width:1.25em; height:1.25em; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
-.rsvp-label{margin:.4rem 0 0; font-size:.68rem; letter-spacing:.25em; text-transform:uppercase; color:var(--gold)}
 .btn.primary{background:var(--gold); color:#fffaf0}
 .btn:focus-visible,.foot a:focus-visible{outline:2px solid var(--gold-dark); outline-offset:2px}
 #card:focus{outline:none}
@@ -44,7 +41,7 @@ h2{font-size:clamp(1.5rem,6.5vw,2rem); line-height:1.25; margin:0; font-weight:4
 .countdown span{font-size:.65rem; color:var(--muted); text-transform:uppercase; letter-spacing:.15em}
 .details{width:100%; margin:0; display:grid; gap:.75rem}
 .details div{background:var(--card); border:1px solid var(--line); border-radius:.25rem; padding:.9rem 1rem}
-dt{display:flex; align-items:center; justify-content:center; gap:.4rem; font-size:.68rem; letter-spacing:.25em; text-transform:uppercase; color:var(--gold)}
+dt{font-size:.68rem; letter-spacing:.25em; text-transform:uppercase; color:var(--gold)}
 dd{margin:.15rem 0 0}
 .actions{display:grid; gap:.6rem; width:100%}
 .schedule{list-style:none; margin:0; padding:0; width:100%; display:grid; gap:.75rem; grid-template-columns:1fr 1fr}
