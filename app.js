@@ -43,7 +43,6 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
-const esc = (s) => s.replace(/[\\;,]/g, "\\$&");
 const stamp = (d) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
 $("gcalBtn").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
   action: "TEMPLATE",
@@ -51,21 +50,6 @@ $("gcalBtn").href = "https://calendar.google.com/calendar/render?" + new URLSear
   dates: `${stamp(start)}/${stamp(end)}`,
   details: `Housewarming hosted by ${CONFIG.hosts}. Pooja ${CONFIG.poojaTime}, lunch ${CONFIG.lunchTime}.\nMap: ${CONFIG.mapUrl}`,
   location: CONFIG.venue,
-});
-$("calBtn").addEventListener("click", () => {
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Housewarming//EN", "BEGIN:VEVENT",
-    `UID:${stamp(start)}@housewarming`, `DTSTAMP:${stamp(new Date())}`,
-    `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`,
-    "SUMMARY:Griha Pravesh – Raj & Sowndariya", `LOCATION:${esc(CONFIG.venue)}`,
-    `DESCRIPTION:${esc(`Housewarming hosted by ${CONFIG.hosts}. Pooja ${CONFIG.poojaTime}, lunch ${CONFIG.lunchTime}.`)}`,
-    "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-  a.download = "housewarming.ics";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 
 function layoutCover() {
