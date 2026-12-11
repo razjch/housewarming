@@ -45,6 +45,13 @@ setInterval(tick, 1000);
 
 const esc = (s) => s.replace(/[\\;,]/g, "\\$&");
 const stamp = (d) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+$("gcalBtn").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+  action: "TEMPLATE",
+  text: "Griha Pravesh – Raj & Sowndariya",
+  dates: `${stamp(start)}/${stamp(end)}`,
+  details: `Housewarming hosted by ${CONFIG.hosts}. Pooja ${CONFIG.poojaTime}, lunch ${CONFIG.lunchTime}.\nMap: ${CONFIG.mapUrl}`,
+  location: CONFIG.venue,
+});
 $("calBtn").addEventListener("click", () => {
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Housewarming//EN", "BEGIN:VEVENT",
     `UID:${stamp(start)}@housewarming`, `DTSTAMP:${stamp(new Date())}`,
