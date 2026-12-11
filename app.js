@@ -29,8 +29,8 @@ $("mapBtn").href = CONFIG.mapUrl;
 const wa = (msg) => `https://wa.me/${CONFIG.phones[0]}?text=${encodeURIComponent(msg)}`;
 $("phones").innerHTML = "Call: " + CONFIG.phones
   .map((p) => `<a href="tel:+${p}">+${p.slice(0, 2)} ${p.slice(2)}</a>`).join(" · ");
-$("yesBtn").href = wa("Hi! I'll be there for the housewarming 🎉");
-$("noBtn").href = wa("Hi! Sorry, I can't make it to the housewarming.");
+$("yesBtn").href = wa("Hi! 🎉 I'll be there for your Griha Pravesh on 22 Jan. Congratulations on the new home! 🏡");
+$("noBtn").href = wa("Hi! 🙏 Sorry, I can't make it to your Griha Pravesh. Congratulations on the new home and best wishes! 🏡");
 
 function tick() {
   const ms = start - Date.now();
