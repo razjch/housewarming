@@ -7,7 +7,7 @@ const CONFIG = {
   lunchTime: "12:00 PM – 3:00 PM",
   venue: "Flat 607, Block A (Floor 6), Phase 2, SMR Vinay Boulder Woods, Hyderabad",
   mapUrl: "https://maps.app.goo.gl/VqHqjVScdE9tdKaT9",
-  phones: ["919470402853", "917006862414"],   // country code + number; first one gets WhatsApp RSVPs
+  phones: ["919470402853", "917402754692"],   // country code + number; first one gets WhatsApp RSVPs
 };
 // ==============================
 
