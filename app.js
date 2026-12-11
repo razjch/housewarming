@@ -61,16 +61,6 @@ $("calBtn").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 
-$("shareBtn").addEventListener("click", async () => {
-  const data = { title: "Housewarming invitation", text: `${CONFIG.hosts} invite you to their housewarming!`, url: location.href };
-  try {
-    if (navigator.share) await navigator.share(data);
-    else { await navigator.clipboard.writeText(location.href); $("shareBtn").textContent = "Link copied ✓"; }
-  } catch (e) {
-    if (e.name !== "AbortError") $("shareBtn").textContent = "Copy this page's link from the address bar";
-  }
-});
-
 function layoutCover() {
   const c = $("cover");
   if (!c) return;
