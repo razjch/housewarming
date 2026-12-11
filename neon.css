@@ -1,0 +1,55 @@
+/* Neon yellow + red theme (prototype). Loaded after style.css and overrides it. */
+:root{
+  --bg:#12030a; --fg:#fff4cc; --muted:#ffb3a3; --gold:#ffd60a; --gold-dark:#ffe45c;
+  --card:rgba(255,46,77,.07); --line:rgba(255,46,77,.55);
+  --red:#ff2e4d; --yellow:#ffd60a;
+  --glow-y:0 0 4px #ffd60a,0 0 12px rgba(255,214,10,.7),0 0 28px rgba(255,214,10,.4);
+  --glow-r:0 0 4px #ff2e4d,0 0 12px rgba(255,46,77,.7),0 0 28px rgba(255,46,77,.4);
+  color-scheme:dark;
+}
+body{background:radial-gradient(circle at 50% 0%,#3a0614,var(--bg) 60%)}
+
+/* Card text */
+.eyebrow,dt,.schedule h3{color:var(--red); text-shadow:var(--glow-r)}
+h2,.names span{color:var(--yellow); text-shadow:var(--glow-y)}
+.names .amp{color:var(--red); text-shadow:var(--glow-r)}
+.child b,.quote,.countdown b{color:var(--gold-dark); text-shadow:0 0 8px rgba(255,214,10,.5)}
+.quote{border-color:var(--line)}
+.ornament{background:linear-gradient(90deg,transparent,var(--red),transparent); box-shadow:var(--glow-r)}
+
+/* Boxes */
+.countdown div,.details div,.schedule li{
+  background:var(--card); border:1px solid var(--line); border-radius:.5rem;
+  box-shadow:0 0 10px rgba(255,46,77,.35),inset 0 0 10px rgba(255,46,77,.15);
+}
+
+/* Buttons */
+.btn{border:1.5px solid var(--red); color:var(--fg); border-radius:999px; box-shadow:0 0 8px rgba(255,46,77,.6),inset 0 0 8px rgba(255,46,77,.3)}
+.btn.primary{background:var(--yellow); color:#2a0410; border-color:var(--yellow); box-shadow:var(--glow-y); font-weight:600}
+.foot a{color:var(--yellow)}
+.btn:focus-visible,.foot a:focus-visible{outline-color:var(--yellow)}
+
+/* Doors */
+.door{background:linear-gradient(160deg,#4a0816,#1c0208)}
+.door-l{border-right:1px solid var(--red); box-shadow:inset -2px 0 12px rgba(255,46,77,.5)}
+.door-r{border-left:1px solid var(--red); box-shadow:inset 2px 0 12px rgba(255,46,77,.5)}
+.door::after{border:1.5px solid var(--red); border-radius:.5rem; box-shadow:var(--glow-r),inset 0 0 14px rgba(255,46,77,.35)}
+.door-l::before,.door-r::before{background:var(--yellow); box-shadow:var(--glow-y)}
+.emblem,.emblem-swastik{filter:brightness(1.15) saturate(1.6) drop-shadow(0 0 6px rgba(255,214,10,.8)) drop-shadow(0 0 16px rgba(255,214,10,.4))}
+.toran{
+  background:
+    radial-gradient(circle at 50% 0,var(--yellow) 0 .55rem,transparent .6rem) 0 0/2.2rem 2.2rem repeat-x,
+    radial-gradient(circle at 50% 0,var(--red) 0 .8rem,transparent .85rem) 1.1rem 0/2.2rem 1.6rem repeat-x;
+  filter:drop-shadow(0 0 6px rgba(255,46,77,.8)) drop-shadow(0 0 4px rgba(255,214,10,.6));
+}
+
+/* Cover text */
+.blessing,#cover .eyebrow{color:var(--red); text-shadow:var(--glow-r)}
+#cover h1{color:#fff6c2; text-shadow:var(--glow-y); animation:flicker 6s infinite}
+.cover-sub,.cover-date{color:var(--yellow); text-shadow:0 0 8px rgba(255,214,10,.6)}
+#cover .btn.primary{background:var(--yellow); color:#2a0410; border-color:var(--yellow); box-shadow:var(--glow-y)}
+
+@keyframes flicker{
+  0%,18%,22%,25%,53%,57%,100%{opacity:1}
+  20%,24%,55%{opacity:.55}
+}
