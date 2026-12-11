@@ -71,6 +71,19 @@ $("shareBtn").addEventListener("click", async () => {
   }
 });
 
+function layoutCover() {
+  const c = $("cover");
+  if (!c) return;
+  const top = c.querySelector(".cover-top").getBoundingClientRect().bottom;
+  const bottom = c.querySelector(".cover-bottom").getBoundingClientRect().top;
+  const gap = bottom - top;
+  c.style.setProperty("--mid", `${top + gap / 2}px`);
+  c.style.setProperty("--box", `${Math.max(0, Math.min(gap - 32, innerWidth * 0.4, 352))}px`);
+}
+layoutCover();
+addEventListener("resize", layoutCover);
+document.fonts?.ready.then(layoutCover);
+
 $("openBtn").addEventListener("click", () => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cover = $("cover"), card = $("card");
