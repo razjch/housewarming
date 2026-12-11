@@ -74,11 +74,12 @@ layoutCover();
 addEventListener("resize", layoutCover);
 document.fonts?.ready.then(layoutCover);
 
-$("openBtn").addEventListener("click", () => {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function openDoor() {
   const cover = $("cover"), card = $("card");
+  if (!cover || cover.classList.contains("opening")) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   cover.classList.add("opening");
-  card.inert = false;
+  card.removeAttribute("inert");
   card.classList.add("entered");
   card.tabIndex = -1;
   card.focus({ preventScroll: true });
@@ -87,7 +88,8 @@ $("openBtn").addEventListener("click", () => {
     setTimeout(confetti, 700);
     setTimeout(() => cover.remove(), 1500);
   }
-});
+}
+$("cover").addEventListener("click", openDoor);
 
 function confetti() {
   const c = $("confetti"), x = c.getContext("2d");

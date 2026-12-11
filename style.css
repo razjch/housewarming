@@ -87,6 +87,7 @@ dd{margin:.15rem 0 0}
 .cover-content{
   position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; justify-content:space-between; align-items:center;
   text-align:center; gap:1.25rem; padding:calc(8dvh + 1.25rem) 1.5rem calc(8dvh + 1.25rem); transition:opacity .5s;
+  transform:translateZ(1px); cursor:pointer;
 }
 .cover-top,.cover-bottom{display:flex; flex-direction:column; align-items:center; gap:1rem}
 #cover h1{color:#f3dfae}
